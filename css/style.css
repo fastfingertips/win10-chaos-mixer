@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap');
+
+:root {
+    --cursor-normal: default;
+    --cursor-busy: wait;
+    --cursor-link: pointer;
+    --cursor-blocked: not-allowed;
+
+    --bg-window: #ffffff;
+    --bg-content: #f0f0f0;
+    --bg-grid: #ffffff;
+    --text-primary: #000000;
+    --text-secondary: #333333;
+    --text-accent: #0078d7;
+    --border-outer: #999;
+    --border-inner: #d9d9d9;
+    --btn-tile-bg: #e1e1e1;
+    --btn-tile-hover: #ccc;
+    --btn-tile-active: #999;
+    --control-btn-hover: #e5e5e5;
+    --close-btn-hover: #e81123;
+
+    --dialog-bg: #ffffff;
+    --dialog-text: #000000;
+    --dialog-btn-bg: #e1e1e1;
+    --dialog-btn-border: #adadad;
+    --dialog-btn-hover: #e5f1fb;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-window: #1f1f1f;
+        --bg-content: #191919;
+        --bg-grid: #2b2b2b;
+        --text-primary: #ffffff;
+        --text-secondary: #eeeeee;
+        --text-accent: #4cc2ff;
+        --border-outer: #444;
+        --border-inner: #444;
+        --btn-tile-bg: #333333;
+        --btn-tile-hover: #444444;
+        --btn-tile-active: #555555;
+        --control-btn-hover: #333333;
+
+        --dialog-bg: #2b2b2b;
+        --dialog-text: #ffffff;
+        --dialog-btn-bg: #333333;
+        --dialog-btn-border: #555555;
+        --dialog-btn-hover: #444444;
+    }
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('https://raw.githubusercontent.com/bartekl1/windows-ui-assets/main/Wallpapers/Windows%2010/Desktop/Windows/img0.jpg') no-repeat center center fixed;
+    background-size: cover;
+    user-select: none;
+    overflow: hidden;
+    cursor: var(--cursor-normal);
+}
+
+#main-window,
+.tile-btn,
+button,
+.native-btn {
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+button,
+.tile-btn,
+.win10-btn,
+.native-btn {
+    cursor: var(--cursor-normal);
+}
+
+a {
+    cursor: var(--cursor-link);
+}
+
+.cursor-blocked {
+    cursor: var(--cursor-blocked) !important;
+}
+
+.cursor-wait {
+    cursor: var(--cursor-busy) !important;
+}
+
+.not-responding {
+    opacity: 0.7;
+    filter: grayscale(0.2) brightness(1.1);
+    transition: all 0.5s ease;
+}
+
+.win10-btn {
+    width: 46px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+
+.win10-btn:hover {
+    background-color: var(--control-btn-hover);
+    color: var(--text-primary);
+}
+
+.win10-close:hover {
+    background-color: var(--close-btn-hover);
+    color: white;
+}
+
+.tile-btn {
+    background-color: var(--btn-tile-bg);
+    color: var(--text-primary);
+    border: 2px solid transparent;
+}
+
+.tile-btn:hover {
+    background-color: var(--btn-tile-hover);
+    border-color: var(--border-inner);
+}
+
+.tile-btn:active {
+    transform: scale(0.98);
+}
+
+.native-btn {
+    border: 1px solid var(--dialog-btn-border);
+    background-color: var(--dialog-btn-bg);
+    color: var(--dialog-text);
+    min-width: 75px;
+    padding: 4px 12px;
+    font-size: 14px;
+}
+
+.native-btn:hover {
+    background-color: var(--dialog-btn-hover);
+    border-color: var(--text-accent);
+}
+
+.native-btn:active {
+    filter: brightness(0.9);
+}
+
+.native-btn-primary {
+    border: 1px solid var(--text-accent);
+    box-shadow: inset 0 0 0 1px var(--text-accent);
+}
+
+.main-window-style {
+    background-color: var(--bg-window);
+    border: 1px solid var(--border-outer);
+}
+
+.title-bar {
+    background-color: var(--bg-window);
+}
+
+.title-text {
+    color: var(--text-primary);
+}
+
+.content-area {
+    background-color: var(--bg-content);
+}
+
+.secondary-text {
+    color: var(--text-secondary);
+}
+
+.accent-text {
+    color: var(--text-accent);
+}
+
+.track-bg {
+    background-color: var(--border-outer);
+}
+
+.bar-fill,
+.knob-fill {
+    background-color: var(--text-accent);
+}
+
+.grid-area {
+    background-color: var(--bg-grid);
+    border-color: var(--border-inner);
+}
+
+.anr-window {
+    background-color: var(--dialog-bg);
+    color: var(--dialog-text);
+    border: 1px solid var(--border-outer);
+}
+
+.anr-title {
+    color: var(--text-primary);
+}
+
+.anr-footer {
+    background-color: var(--bg-content);
+    border-color: var(--border-inner);
+}
+
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-content);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cdcdcd;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a6a6a6;
+}
